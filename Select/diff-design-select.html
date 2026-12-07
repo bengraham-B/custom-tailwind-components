@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dropdown · nicer</title>
+  <!-- Tailwind via CDN (for quick preview) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- subtle custom scrollbar (optional, but improves the scroll area) -->
+  <style>
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 10px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* remove default button styles */
+    button {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="bg-slate-50">
+  <!-- main centered container -->
+  <div class="flex h-screen w-screen items-center justify-center p-4">
+    <!-- button + dropdown wrapper (relative) -->
+    <div class="relative inline-block">
+      <!-- main button – now with soft blue gradient, better hover, clean focus -->
+      <button class="group relative flex items-center justify-between gap-3 rounded-2xl border border-blue-500/30 bg-gradient-to-b from-white to-blue-50/80 px-8 py-3.5 text-slate-700 shadow-sm transition-all duration-200 hover:border-blue-500/50 hover:shadow-md hover:from-white hover:to-blue-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/60 focus-visible:ring-offset-2 active:scale-[0.98]">
+        <span class="font-medium tracking-tight">Center Text</span>
+        <!-- subtle chevron indicator (decorative) -->
+        <svg class="h-4 w-4 text-blue-500/70 transition-transform duration-200 group-hover:translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9" />
+        </svg>
+      </button>
+
+      <!-- dropdown – now with refined spacing, subtle ring, better border, softer shadow, nicer hover -->
+      <div class="absolute top-[calc(100%+10px)] left-0 w-full min-w-[200px] overflow-hidden rounded-2xl border border-slate-200/90 bg-white/95 shadow-xl shadow-slate-200/60 backdrop-blur-sm transition-all duration-150">
+        <!-- header area (Select Option) – cleaner typography, subtle bg, no harsh border -->
+        <div class="border-b border-slate-100 bg-slate-50/80 px-4 py-2.5">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Select Option</p>
+        </div>
+        <!-- scrollable list – with custom scroll, improved padding & spacing -->
+        <ul class="custom-scroll max-h-56 overflow-y-auto py-1.5">
+          <!-- first item – improved hover, subtle check icon that appears on hover (or always? we'll make it subtle) -->
+          <li class="group/item flex cursor-pointer items-center justify-between px-4 py-2.5 text-sm text-slate-700 transition-colors hover:bg-blue-50/70">
+            <span>one</span>
+            <!-- checkmark – softer, visible on item hover (or can be hidden until hover) we show with low opacity, but visible on group hover -->
+            <svg class="checkmark h-4 w-4 text-blue-600 opacity-0 transition-opacity duration-150 group-hover/item:opacity-100" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </li>
+          <li class="group/item flex cursor-pointer items-center justify-between px-4 py-2.5 text-sm text-slate-700 transition-colors hover:bg-blue-50/70">
+            <span>one</span>
+            <svg class="checkmark h-4 w-4 text-blue-600 opacity-0 transition-opacity duration-150 group-hover/item:opacity-100" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </li>
+          <!-- extra items to show scroll (optional, but makes scroll nicer) -->
+          <li class="group/item flex cursor-pointer items-center justify-between px-4 py-2.5 text-sm text-slate-700 transition-colors hover:bg-blue-50/70">
+            <span>three</span>
+            <svg class="checkmark h-4 w-4 text-blue-600 opacity-0 transition-opacity duration-150 group-hover/item:opacity-100" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </li>
+          <li class="group/item flex cursor-pointer items-center justify-between px-4 py-2.5 text-sm text-slate-700 transition-colors hover:bg-blue-50/70">
+            <span>four</span>
+            <svg class="checkmark h-4 w-4 text-blue-600 opacity-0 transition-opacity duration-150 group-hover/item:opacity-100" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+          </li>
+        </ul>
+        <!-- subtle footer (optional) – adds polish but you can remove -->
+        <div class="border-t border-slate-100 bg-slate-50/60 px-4 py-1.5 text-right">
+          <span class="text-[10px] font-medium text-slate-400">↑↓ navigate</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
