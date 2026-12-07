@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dropdown · Step 4 — Functional</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'mint-bg': '#E4FDEB',
+                        'deep-teal': '#12513C',
+                        'accent-mint': '#2EB87A',
+                        'card-light': '#FFFFFF',
+                        'card-light-hl': '#A6F2C5',
+                        'card-dark': '#0C1C2C',
+                        'card-dark-hl': '#143A3E',
+                        'code-red': '#F07178',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+
+    <style>
+        body { font-family: 'JetBrains Mono', monospace; }
+        .no-overflow-clip { overflow: visible !important; }
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #EEF1F3; border-radius: 10px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #CBD3D9; border-radius: 10px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: #8A979F; }
+    </style>
+</head>
+<body class="bg-[#F4F6F8] min-h-screen flex items-center justify-center p-6 antialiased">
+
+    <!-- Card / surface -->
+    <div class="bg-white rounded-[14px] border border-[#E1E6EA] shadow-sm p-8 w-full max-w-md no-overflow-clip">
+
+        <!-- Header -->
+        <section class="mb-6">
+            <h1 class="text-[#1B2730] text-xl font-semibold tracking-tight">
+                Select an option
+            </h1>
+            <p class="text-[#5B6B76] text-sm mt-1">
+                Choose from the list below
+            </p>
+        </section>
+
+        <!-- Actual Drop Down Dropdown wrapper -->
+        <section class="relative w-full no-overflow-clip">
+
+            <!-- Trigger -->
+            <button
+                id="dropdownTrigger"
+                type="button"
+                class="w-full flex items-center justify-between bg-white border border-[#CBD3D9] rounded-[10px] px-4 py-3 text-left text-[#1B2730] text-sm font-medium hover:border-[#0B6E6E] focus:outline-none focus:ring-2 focus:ring-[#0B6E6E] focus:ring-opacity-20 transition-colors"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="dropdownMenu"
+            >
+                <span id="selectedLabel" class="text-[#1B2730]">Select option</span>
+                <svg
+                    id="chevronIcon"
+                    class="w-5 h-5 text-[#5B6B76] transition-transform duration-200"
+                    fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <polyline points="6 9 12 15 18 9" />
+                </svg>
+            </button>
+
+            <!-- Panel -->
+            <div
+                id="dropdownMenu"
+                class="absolute top-[calc(100%+8px)] left-0 z-50 w-full bg-white border border-[#E1E6EA] rounded-[12px] shadow-xl hidden overflow-hidden"
+                role="listbox"
+                aria-labelledby="dropdownTrigger"
+            >
+                <div class="px-4 py-3 border-b border-[#EEF1F3] bg-white">
+                    <p class="text-[#12405F] text-xs font-semibold uppercase tracking-wider">
+                        Select option
+                    </p>
+                </div>
+
+                <ul class="max-h-80 overflow-y-auto custom-scroll py-1" id="dropdownList">
+
+                    <li
+                        class="dropdown-item flex items-center justify-between px-4 py-3 text-sm text-[#1B2730] cursor-pointer hover:bg-[#E8F4F4] transition-colors"
+                        data-value="Option One" role="option" aria-selected="false"
+                    >
+                        <span>Option One</span>
+                        <svg class="checkmark w-4 h-4 text-[#0B6E6E] hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </li>
+
+                    <li
+                        class="dropdown-item flex items-center justify-between px-4 py-3 text-sm text-[#1B2730] cursor-pointer hover:bg-[#E8F4F4] transition-colors"
+                        data-value="Option Two" role="option" aria-selected="false"
+                    >
+                        <span>Option Two</span>
+                        <svg class="checkmark w-4 h-4 text-[#0B6E6E] hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </li>
+
+                    <li
+                        class="dropdown-item flex items-center justify-between px-4 py-3 text-sm text-[#1B2730] cursor-pointer hover:bg-[#E8F4F4] transition-colors"
+                        data-value="Option Three" role="option" aria-selected="false"
+                    >
+                        <span>Option Three</span>
+                        <svg class="checkmark w-4 h-4 text-[#0B6E6E] hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </li>
+
+                    <li
+                        class="dropdown-item flex items-center justify-between px-4 py-3 text-sm text-[#1B2730] cursor-pointer hover:bg-[#E8F4F4] transition-colors"
+                        data-value="Option Four" role="option" aria-selected="false"
+                    >
+                        <span>Option Four</span>
+                        <svg class="checkmark w-4 h-4 text-[#0B6E6E] hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </li>
+
+                    <li
+                        class="dropdown-item flex items-center justify-between px-4 py-3 text-sm text-[#1B2730] cursor-pointer hover:bg-[#E8F4F4] transition-colors"
+                        data-value="Option Five" role="option" aria-selected="false"
+                    >
+                        <span>Option Five</span>
+                        <svg class="checkmark w-4 h-4 text-[#0B6E6E] hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </li>
+
+                    <li
+                        class="dropdown-item flex items-center justify-between px-4 py-3 text-sm text-[#1B2730] cursor-pointer hover:bg-[#E8F4F4] transition-colors"
+                        data-value="Option Six" role="option" aria-selected="false"
+                    >
+                        <span>Option Six</span>
+                        <svg class="checkmark w-4 h-4 text-[#0B6E6E] hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                    </li>
+
+                </ul>
+
+                <div class="border-t border-[#EEF1F3] px-4 py-2 bg-[#F9FAFB] text-[#8A979F] text-[10px] flex justify-end">
+                    <span>Esc to close</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Backdrop -->
+    <div id="dropdownBackdrop" class="fixed inset-0 z-40 bg-transparent hidden" aria-hidden="true"></div>
+
+    <!-- ============================================================
+         STEP 4 — vanilla JS
+         ============================================================ -->
+    <script>
+        (function () {
+            'use strict';
+
+            // --- DOM refs ---
+            const trigger     = document.getElementById('dropdownTrigger');
+            const menu        = document.getElementById('dropdownMenu');
+            const backdrop    = document.getElementById('dropdownBackdrop');
+            const chevron     = document.getElementById('chevronIcon');
+            const selectedLabel = document.getElementById('selectedLabel');
+            const items       = document.querySelectorAll('.dropdown-item');
+
+            // --- helpers ---
+            function openDropdown() {
+                menu.classList.remove('hidden');
+                backdrop.classList.remove('hidden');
+                trigger.setAttribute('aria-expanded', 'true');
+                chevron.style.transform = 'rotate(180deg)';
+            }
+
+            function closeDropdown() {
+                menu.classList.add('hidden');
+                backdrop.classList.add('hidden');
+                trigger.setAttribute('aria-expanded', 'false');
+                chevron.style.transform = 'rotate(0deg)';
+            }
+
+            // --- 1. trigger toggles ---
+            trigger.addEventListener('click', function (e) {
+                e.stopPropagation();
+                const isOpen = !menu.classList.contains('hidden');
+                if (isOpen) {
+                    closeDropdown();
+                } else {
+                    openDropdown();
+                }
+            });
+
+            // --- 2. backdrop click closes ---
+            backdrop.addEventListener('click', closeDropdown);
+
+            // --- 3. item selection ---
+            items.forEach(function (item) {
+                item.addEventListener('click', function (e) {
+                    e.stopPropagation();
+
+                    const value = item.getAttribute('data-value');
+
+                    // update trigger label
+                    selectedLabel.textContent = value;
+
+                    // reset all items
+                    items.forEach(function (i) {
+                        i.setAttribute('aria-selected', 'false');
+                        const cm = i.querySelector('.checkmark');
+                        if (cm) cm.classList.add('hidden');
+                    });
+
+                    // mark this item selected
+                    item.setAttribute('aria-selected', 'true');
+                    const currentCm = item.querySelector('.checkmark');
+                    if (currentCm) currentCm.classList.remove('hidden');
+
+                    closeDropdown();
+                });
+            });
+
+            // --- 4. Escape closes + refocuses trigger ---
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
+                    closeDropdown();
+                    trigger.focus();
+                }
+            });
+
+            // --- 5. clicks inside panel don't bubble to document-level handlers ---
+            menu.addEventListener('click', function (e) {
+                e.stopPropagation();
+            });
+        })();
+    </script>
+
+</body>
+</html>

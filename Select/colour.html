@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tailwind Color Palette</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Custom Tailwind Config to add your specific names -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'mint-bg': '#E4FDEB',
+            'deep-teal': '#12513C',
+            'accent-mint': '#2EB87A',
+            'card-light': '#FFFFFF',
+            'card-light-hl': '#A6F2C5',
+            'card-dark': '#0C1C2C',
+            'card-dark-hl': '#143A3E',
+            'code-red': '#F07178',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom font for code blocks -->
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .code-font { font-family: 'JetBrains Mono', monospace; }
+  </style>
+</head>
+<body class="bg-mint-bg min-h-screen p-8 md:p-16 text-slate-800">
+
+  <div class="max-w-4xl mx-auto">
+    
+    <!-- Header -->
+    <header class="mb-12">
+      <h1 class="text-deep-teal font-extrabold text-4xl md:text-5xl tracking-tight mb-2">Same query.</h1>
+      <h2 class="text-accent-mint font-semibold text-xl md:text-2xl">One reads top to bottom.</h2>
+    </header>
+
+    <!-- Color Palette Display -->
+    <section class="mb-16">
+      <h3 class="text-deep-teal font-bold text-lg mb-4 border-b-2 border-card-light-hl pb-2">Extracted Palette</h3>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        
+        <!-- Swatch 1 -->
+        <div class="bg-white p-4 rounded-xl shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-mint-bg border border-gray-200 shadow-inner"></div>
+          <div>
+            <p class="font-bold text-sm text-deep-teal">mint-bg</p>
+            <p class="text-xs text-gray-500 code-font">#E4FDEB</p>
+          </div>
+        </div>
+
+        <!-- Swatch 2 -->
+        <div class="bg-white p-4 rounded-xl shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-deep-teal shadow-inner"></div>
+          <div>
+            <p class="font-bold text-sm text-deep-teal">deep-teal</p>
+            <p class="text-xs text-gray-500 code-font">#12513C</p>
+          </div>
+        </div>
+
+        <!-- Swatch 3 -->
+        <div class="bg-white p-4 rounded-xl shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-accent-mint shadow-inner"></div>
+          <div>
+            <p class="font-bold text-sm text-deep-teal">accent-mint</p>
+            <p class="text-xs text-gray-500 code-font">#2EB87A</p>
+          </div>
+        </div>
+
+        <!-- Swatch 4 -->
+        <div class="bg-white p-4 rounded-xl shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-card-light border border-gray-200 shadow-inner"></div>
+          <div>
+            <p class="font-bold text-sm text-deep-teal">card-light</p>
+            <p class="text-xs text-gray-500 code-font">#FFFFFF</p>
+          </div>
+        </div>
+
+        <!-- Swatch 5 -->
+        <div class="bg-white p-4 rounded-xl shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-card-light-hl shadow-inner"></div>
+          <div>
+            <p class="font-bold text-sm text-deep-teal">card-light-hl</p>
+            <p class="text-xs text-gray-500 code-font">#A6F2C5</p>
+          </div>
+        </div>
+
+        <!-- Swatch 6 -->
+        <div class="bg-white p-4 rounded-xl shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-card-dark shadow-inner"></div>
+          <div>
+            <p class="font-bold text-sm text-deep-teal">card-dark</p>
+            <p class="text-xs text-gray-500 code-font">#0C1C2C</p>
+          </div>
+        </div>
+
+        <!-- Swatch 7 -->
+        <div class="bg-white p-4 rounded-xl shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-card-dark-hl shadow-inner"></div>
+          <div>
+            <p class="font-bold text-sm text-deep-teal">card-dark-hl</p>
+            <p class="text-xs text-gray-500 code-font">#143A3E</p>
+          </div>
+        </div>
+
+        <!-- Swatch 8 -->
+        <div class="bg-white p-4 rounded-xl shadow-sm flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-code-red shadow-inner"></div>
+          <div>
+            <p class="font-bold text-sm text-deep-teal">code-red</p>
+            <p class="text-xs text-gray-500 code-font">#F07178</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Combinations (Mockups based on the image) -->
+    <section>
+      <h3 class="text-deep-teal font-bold text-lg mb-4 border-b-2 border-card-light-hl pb-2">Combination Examples</h3>
+      
+      <div class="space-y-6 max-w-2xl">
+
+        <!-- Light Card (Subquery) -->
+        <div class="bg-card-light rounded-2xl p-6 md:p-8 shadow-md">
+          <div class="mb-3 flex items-center gap-2">
+            <span class="text-deep-teal font-bold">Subquery</span> 
+            <span class="text-gray-400 text-sm">read it inside out</span>
+          </div>
+          
+          <div class="code-font text-sm leading-relaxed text-deep-teal">
+            <span class="text-accent-mint font-semibold">SELECT</span> name, dept<br>
+            <span class="text-accent-mint font-semibold">FROM</span> (<br>
+            <div class="bg-card-light-hl p-4 rounded-lg my-2">
+              <span class="text-accent-mint font-semibold">SELECT</span> name, dept,<br>
+              &nbsp;&nbsp;<span class="text-deep-teal font-semibold">RANK()</span> <span class="text-accent-mint font-semibold">OVER</span> (<span class="text-accent-mint font-semibold">PARTITION BY</span> dept<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-accent-mint font-semibold">ORDER BY</span> salary <span class="text-accent-mint font-semibold">DESC NULLS LAST</span>) <span class="text-accent-mint font-semibold">AS</span> rnk<br>
+              <span class="text-accent-mint font-semibold">FROM</span> employees
+            </div>
+            ) <span class="text-accent-mint font-semibold">AS</span> ranked<br>
+            <span class="text-accent-mint font-semibold">WHERE</span> rnk = <span class="text-code-red font-semibold">1</span>;
+          </div>
+        </div>
+
+        <!-- Dark Card (CTE) -->
+        <div class="bg-card-dark rounded-2xl p-6 md:p-8 shadow-lg text-white">
+          <div class="mb-3 flex items-center gap-2">
+            <span class="text-accent-mint font-bold">CTE</span> 
+            <span class="text-gray-400 text-sm">read it top to bottom</span>
+          </div>
+          
+          <div class="code-font text-sm leading-relaxed">
+            <span class="text-accent-mint font-semibold">WITH</span> ranked <span class="text-accent-mint font-semibold">AS</span> (<br>
+            <div class="bg-card-dark-hl p-4 rounded-lg my-2">
+              <span class="text-accent-mint font-semibold">SELECT</span> name, dept,<br>
+              &nbsp;&nbsp;<span class="text-accent-mint font-semibold">RANK()</span> <span class="text-accent-mint font-semibold">OVER</span> (<span class="text-accent-mint font-semibold">PARTITION BY</span> dept<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="text-accent-mint font-semibold">ORDER BY</span> salary <span class="text-accent-mint font-semibold">DESC NULLS LAST</span>) <span class="text-accent-mint font-semibold">AS</span> rnk<br>
+              <span class="text-accent-mint font-semibold">FROM</span> employees
+            </div>
+            )<br>
+            <span class="text-accent-mint font-semibold">SELECT</span> name, dept<br>
+            <span class="text-accent-mint font-semibold">FROM</span> ranked<br>
+            <span class="text-accent-mint font-semibold">WHERE</span> rnk = <span class="text-code-red font-semibold">1</span>;
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
