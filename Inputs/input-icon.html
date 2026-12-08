@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Input with Left Icon</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+
+    <style>
+        body { font-family: 'JetBrains Mono', monospace; }
+    </style>
+</head>
+<body class="bg-[#F4F6F8] min-h-screen flex items-center justify-center p-6 antialiased">
+
+    <!-- Card -->
+     <div class="bg-white rounded-[14px] border border-[#F4F6F8] shadow-md p-8 max-w-md">
+
+        <!-- Header -->
+        <div class="mb-6">
+            <label for="SearchInput" class="block text-[#1B2730] text-xl font-semibold tracking-wider">Search</label>
+            <p class="text-[#5B6B76] text-sm mt-1">Find a Component by name</p>
+        </div>
+
+        <!-- Actual Input -->
+        <div class="relative w-full">
+
+            <!-- Icon -->
+            <svg
+                class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4  text-[#8A979F] pointer-events-none"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+            >
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+            </svg>
+
+            <!-- Input -->
+            <input 
+                type="text"
+                id="searchInput"
+                placeholder="Type to search..."
+                class="w-full pl-10 pr-4 py-3 bg-white border border-[#CBD3D9] rounded-[10px] text-[#1B2730] text-sm placeholder:text-[#8A979F] hover:border-[#0B6E6E] focus:outline-none focus:ring-2 focus:ring-[#0B6E6E] focus:ring-opacity-20 transition-colors"
+            >
+        </div>
+
+        
+
+     </div>
+    
+</body>
+</html>
